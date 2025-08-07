@@ -28,6 +28,9 @@ const envs = {
   DB_TYPE: get('DB_TYPE').required().asString(),
   DB_TIMEZONE: get('DB_TIMEZONE').required().asString(),
 
+  API_KEY: get('API_KEY').required().asString(),
+  BASE_URL: get('BASE_URL').required().asString()
+
 };
 
 export default envs;
