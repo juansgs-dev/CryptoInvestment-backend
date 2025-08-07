@@ -1,0 +1,25 @@
+{
+  "name": "crypto-investment",
+  "version": "1.0.1",
+  "description": "",
+  "private": true,
+  "main": "node src/app.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "nodemon --watch src src/app.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fastify/cors": "^11.1.0",
+    "axios": "^1.11.0",
+    "dotenv": "^17.2.1",
+    "env-var": "^7.5.0",
+    "fastify": "^5.4.0",
+    "nodemon": "^3.1.10",
+    "sequelize": "^6.37.7",
+    "winston": "^3.17.0"
+  }
+}
