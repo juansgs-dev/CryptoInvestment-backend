@@ -1,6 +1,7 @@
 import Fastify from 'fastify';
 import cors from '@fastify/cors';
 import { envs } from './config/index.js';
+import { Server as SocketIOServer } from 'socket.io';
 import getVersion from './routes/version.js';
 import authenticateDatabase from './shared/functions/authenticateDataBase.js';
 import runScheduler from './jobs/mainScheduler.js';
@@ -23,7 +24,15 @@ const initializeApp = async () => {
 
   await authenticateDatabase();
 
-  runScheduler();
+    const io = new SocketIOServer(fastify.server, {
+    cors: { origin: "*" },
+  });
+
+  io.on('connection', (socket) => {
+    console.log('Cliente conectado por socket:', socket.id);
+  });
+
+  runScheduler(io);
 
   await fastify.listen({ port: envs.PORT, host: envs.HOST });
 };
