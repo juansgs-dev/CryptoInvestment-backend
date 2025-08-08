@@ -48,7 +48,6 @@ const CryptoPriceHistory = connectToDatabase().define('CryptoPriceHistory', {
   ]
 });
 
-// Relación manual si la necesitas:
 Cryptocurrency.hasMany(CryptoPriceHistory, { foreignKey: 'cryptocurrency_id' });
 CryptoPriceHistory.belongsTo(Cryptocurrency, { foreignKey: 'cryptocurrency_id' });
 
