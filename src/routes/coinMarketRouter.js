@@ -5,7 +5,7 @@ import { getCryptos, getCryptoInfo } from '../app/controller/coinmarket/coinMark
  *
  * @param {Object} fastify - Fastify instance.
  */
-const coinMarketRouter = async (fastify) => {s
+const coinMarketRouter = async (fastify) => {
   fastify.get('/cryptos', {
     handler: getCryptos,
   });
